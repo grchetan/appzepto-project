@@ -1,7 +1,7 @@
 import { ArrowUpRight, Search, SlidersHorizontal, Sparkles } from 'lucide-react';
 import { useCallback, useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { apiRequest } from '../api/client';
-import { ProductModal } from '../components/ProductModal';
 import { Product } from '../types';
 import { formatINR } from '../utils/currency';
 
@@ -25,7 +25,6 @@ export function CatalogPage() {
   const [sort, setSort] = useState('newest');
   const [loading, setLoading] = useState(true);
   const [cacheHeader, setCacheHeader] = useState<string | null>(null);
-  const [activeProduct, setActiveProduct] = useState<Product | null>(null);
 
   useEffect(() => {
     const t = setTimeout(() => setDebouncedSearch(search), 250);
@@ -55,7 +54,7 @@ export function CatalogPage() {
   }, [fetchProducts]);
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
+    <div className="mx-auto max-w-[1440px] px-4 py-10 sm:px-6 lg:px-10">
       {/* Editorial Hero */}
       <section className="relative overflow-hidden rounded-3xl border border-[#E2DDD5] bg-[#141413] px-6 py-12 text-[#FAF8F5] sm:px-12 sm:py-16">
         <div className="absolute -right-24 -top-24 h-80 w-80 rounded-full bg-[#C85A32]/20 blur-3xl pointer-events-none" />
@@ -162,10 +161,10 @@ export function CatalogPage() {
             );
 
             return (
-              <article
+              <Link
                 key={product._id}
-                onClick={() => setActiveProduct(product)}
-                className="group flex flex-col overflow-hidden rounded-2xl border border-[#E2DDD5] bg-white transition-all hover:-translate-y-0.5 hover:border-[#141413]/40 hover:shadow-lg cursor-pointer"
+                to={`/product/${product.slug}`}
+                className="group flex flex-col overflow-hidden rounded-2xl border border-[#E2DDD5] bg-white transition-all hover:-translate-y-0.5 hover:border-[#141413]/40 hover:shadow-lg"
               >
                 <div className="relative aspect-[4/3] overflow-hidden bg-[#EFECE6]">
                   <img
@@ -243,14 +242,10 @@ export function CatalogPage() {
                     </div>
                   </div>
                 </div>
-              </article>
+              </Link>
             );
           })}
         </div>
-      )}
-
-      {activeProduct && (
-        <ProductModal product={activeProduct} onClose={() => setActiveProduct(null)} />
       )}
     </div>
   );

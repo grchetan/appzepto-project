@@ -1,6 +1,6 @@
 import { ArrowRight, Minus, Plus, ShoppingBag, Trash2, X } from 'lucide-react';
 import { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { ApiError } from '../api/client';
 import { useAuth } from '../context/AuthContext';
 import { useCart } from '../context/CartContext';
@@ -96,9 +96,13 @@ export function CartDrawer() {
                 <div className="flex flex-1 flex-col justify-between min-w-0">
                   <div className="flex items-start justify-between gap-2">
                     <div className="min-w-0">
-                      <h3 className="truncate text-sm font-semibold text-[#141413]">
+                      <Link
+                        to={`/product/${item.slug}`}
+                        onClick={() => setDrawerOpen(false)}
+                        className="block truncate text-sm font-semibold text-[#141413] hover:text-[#C85A32]"
+                      >
                         {item.productName}
-                      </h3>
+                      </Link>
                       <div className="mt-0.5 flex items-center gap-1.5 text-xs text-[#66625B]">
                         <span
                           className="inline-block h-2.5 w-2.5 rounded-full border border-black/15"

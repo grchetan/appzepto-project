@@ -8,6 +8,7 @@ import { AuthPage } from './pages/AuthPage';
 import { CatalogPage } from './pages/CatalogPage';
 import { CheckoutPage } from './pages/CheckoutPage';
 import { OrdersPage } from './pages/OrdersPage';
+import { ProductDetailPage } from './pages/ProductDetailPage';
 import { ProfilePage } from './pages/ProfilePage';
 
 export default function App() {
@@ -21,6 +22,7 @@ export default function App() {
             <main className="flex-1">
               <Routes>
                 <Route path="/" element={<CatalogPage />} />
+                <Route path="/product/:id" element={<ProductDetailPage />} />
                 <Route path="/auth" element={<AuthPage />} />
                 <Route path="/profile" element={<ProfilePage />} />
                 <Route path="/checkout" element={<CheckoutPage />} />
