@@ -1,0 +1,17 @@
+{
+  "name": "aether-ecommerce-tests",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "devDependencies": {
+    "@types/supertest": "^6.0.2",
+    "supertest": "^7.0.0",
+    "vitest": "^3.0.7"
+  },
+  "dependencies": {
+    "aether-ecommerce-task3": "file:.."
+  }
+}

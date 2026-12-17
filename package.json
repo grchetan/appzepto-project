@@ -1,0 +1,14 @@
+{
+  "name": "aether-ecommerce-task3",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Appzeto Task 3: Production-style E-Commerce Order Processing & Inventory System (MongoDB + Express + React)",
+  "scripts": {
+    "install:all": "npm install --prefix backend && npm install --prefix frontend && npm install --prefix tests",
+    "dev:backend": "npm run dev --prefix backend",
+    "dev:frontend": "npm run dev --prefix frontend",
+    "seed": "npm run seed --prefix backend",
+    "build": "npm run build --prefix backend && npm run build --prefix frontend",
+    "test": "npm test --prefix tests"
+  }
+}
