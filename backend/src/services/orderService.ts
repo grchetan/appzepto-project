@@ -8,6 +8,7 @@ import { IOrder, IOrderItem, IShippingAddress, Order, OrderStatus } from '../mod
 import { Product } from '../models/Product';
 import { Errors } from '../utils/errors';
 import { releaseOrderInventory, reserveInventoryForItems, ReservationItem } from './inventoryService';
+import { dispatchOrderWhatsApp } from './whatsappService';
 
 export interface CreateOrderItemInput {
   productId: string;
@@ -171,6 +172,7 @@ export async function createOrderWithReservation(input: CreateOrderInput): Promi
       );
     }
 
+    dispatchOrderWhatsApp(order);
     return order;
   } catch (err) {
     // Roll back reserved inventory if order persistence fails
@@ -238,6 +240,7 @@ export async function cancelOrder(
   }
 
   await order.save();
+  dispatchOrderWhatsApp(order);
   return order;
 }
 
@@ -280,5 +283,6 @@ export async function transitionOrderStatus(
   }
 
   await order.save();
+  dispatchOrderWhatsApp(order);
   return order;
 }

@@ -2,6 +2,7 @@ import mongoose, { Document, Schema } from 'mongoose';
 
 export type JobType =
   | 'ORDER_CONFIRMATION_EMAIL'
+  | 'ORDER_WHATSAPP_NOTIFICATION'
   | 'RELEASE_EXPIRED_RESERVATION'
   | 'ABANDONED_CART_CHECK';
 
@@ -18,7 +19,12 @@ const JobLogSchema = new Schema<IJobLog>(
   {
     jobType: {
       type: String,
-      enum: ['ORDER_CONFIRMATION_EMAIL', 'RELEASE_EXPIRED_RESERVATION', 'ABANDONED_CART_CHECK'],
+      enum: [
+        'ORDER_CONFIRMATION_EMAIL',
+        'ORDER_WHATSAPP_NOTIFICATION',
+        'RELEASE_EXPIRED_RESERVATION',
+        'ABANDONED_CART_CHECK',
+      ],
       required: true,
       index: true,
     },

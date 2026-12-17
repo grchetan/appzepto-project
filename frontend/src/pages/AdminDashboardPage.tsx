@@ -77,6 +77,7 @@ export function AdminDashboardPage() {
   const [feedback, setFeedback] = useState<{ type: 'ok' | 'err'; msg: string } | null>(null);
   const [inspectOrder, setInspectOrder] = useState<Order | null>(null);
   const [showNewProduct, setShowNewProduct] = useState(false);
+  const [testWaPhone, setTestWaPhone] = useState('+91');
 
   const [newProd, setNewProd] = useState({
     name: '',
@@ -215,6 +216,31 @@ export function AdminDashboardPage() {
       setFeedback({
         type: 'err',
         msg: err instanceof ApiError ? err.message : 'Job trigger failed',
+      });
+    }
+  };
+
+  const handleTestWhatsApp = async () => {
+    setFeedback(null);
+    try {
+      const res = await apiRequest<{ sent: boolean; provider: string; details?: unknown }>(
+        '/admin/whatsapp/test',
+        {
+          method: 'POST',
+          body: JSON.stringify({ phone: testWaPhone }),
+        }
+      );
+      setFeedback({
+        type: res.data.sent ? 'ok' : 'err',
+        msg: res.data.sent
+          ? `WhatsApp dispatched via [${res.data.provider}] to ${testWaPhone}`
+          : `WhatsApp failed (${res.data.provider}): ${JSON.stringify(res.data.details)}`,
+      });
+      await loadDashboard(true);
+    } catch (err) {
+      setFeedback({
+        type: 'err',
+        msg: err instanceof ApiError ? err.message : 'Test WhatsApp failed',
       });
     }
   };
@@ -784,6 +810,26 @@ export function AdminDashboardPage() {
                     <Play className="h-3.5 w-3.5 text-[#C85A32]" />
                     Detect Abandoned Carts
                   </button>
+                </div>
+
+                <div className="border-t border-[#E2DDD5] pt-3">
+                  <p className="text-xs font-semibold text-[#141413]">Test WhatsApp Bot Alert</p>
+                  <div className="mt-2 flex gap-2">
+                    <input
+                      type="text"
+                      value={testWaPhone}
+                      onChange={(e) => setTestWaPhone(e.target.value)}
+                      placeholder="+9198XXXXXXXX"
+                      className="font-mono-tech flex-1 rounded-xl border border-[#E2DDD5] bg-[#FAF8F5] px-3 py-2 text-xs"
+                    />
+                    <button
+                      type="button"
+                      onClick={() => void handleTestWhatsApp()}
+                      className="rounded-xl bg-[#2D6A4F] px-3.5 py-2 text-xs font-semibold text-white hover:bg-[#1B4332] cursor-pointer"
+                    >
+                      Send Test WhatsApp
+                    </button>
+                  </div>
                 </div>
               </div>
             </div>

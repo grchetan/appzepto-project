@@ -6,6 +6,7 @@ import { IOrder, Order } from '../models/Order';
 import { WebhookEvent } from '../models/WebhookEvent';
 import { Errors } from '../utils/errors';
 import { commitOrderInventory, releaseOrderInventory } from './inventoryService';
+import { dispatchOrderWhatsApp } from './whatsappService';
 
 export type SimulatedOutcome = 'SUCCESS' | 'FAILED' | 'TIMEOUT';
 
@@ -99,6 +100,7 @@ export async function processPayment(input: ProcessPaymentInput): Promise<Paymen
     await order.save();
     await commitOrderInventory(order.items);
     await queueManager.enqueueOrderConfirmationEmail(order._id.toString());
+    dispatchOrderWhatsApp(order);
     return { order, outcome, transactionId };
   }
 
@@ -114,6 +116,7 @@ export async function processPayment(input: ProcessPaymentInput): Promise<Paymen
     });
     await order.save();
     await releaseOrderInventory(order._id);
+    dispatchOrderWhatsApp(order);
     return { order, outcome, transactionId };
   }
 
@@ -213,6 +216,7 @@ export async function processPaymentWebhook(input: PaymentWebhookInput): Promise
     await order.save();
     await commitOrderInventory(order.items);
     await queueManager.enqueueOrderConfirmationEmail(order._id.toString());
+    dispatchOrderWhatsApp(order);
     return { duplicate: false, orderStatus: order.status };
   }
 
@@ -242,5 +246,6 @@ export async function processPaymentWebhook(input: PaymentWebhookInput): Promise
   });
   await order.save();
   await releaseOrderInventory(order._id);
+  dispatchOrderWhatsApp(order);
   return { duplicate: false, orderStatus: order.status };
 }

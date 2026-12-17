@@ -6,6 +6,7 @@ import { validateBody } from '../middleware/validate';
 import { JobLog } from '../models/JobLog';
 import { Order } from '../models/Order';
 import { Product } from '../models/Product';
+import { sendWhatsAppMessage } from '../services/whatsappService';
 import { catalogCache } from '../utils/cache';
 
 const router = Router();
@@ -175,6 +176,27 @@ router.post(
     try {
       const result = await queueManager.executeJob(req.body.jobType, {});
       res.json({ success: true, data: { jobType: req.body.jobType, result } });
+    } catch (err) {
+      next(err);
+    }
+  }
+);
+
+const testWhatsAppSchema = z.object({
+  phone: z.string().min(8).max(24),
+  message: z.string().min(2).max(500).optional(),
+});
+
+router.post(
+  '/whatsapp/test',
+  validateBody(testWhatsAppSchema),
+  async (req: Request, res: Response, next: NextFunction) => {
+    try {
+      const text =
+        req.body.message ??
+        `*AETHER // ATELIER*\n✅ Live WhatsApp Test Successful!\nYour Render/Local Webhook & Notification engine is active.`;
+      const result = await sendWhatsAppMessage(req.body.phone, text, `TEST-${Date.now()}`);
+      res.json({ success: true, data: result });
     } catch (err) {
       next(err);
     }

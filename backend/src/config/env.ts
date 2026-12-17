@@ -26,4 +26,16 @@ export const env = {
   freeShippingThreshold: parseNumber(process.env.FREE_SHIPPING_THRESHOLD, 1499),
   reservationTtlMinutes: parseNumber(process.env.RESERVATION_TTL_MINUTES, 15),
   abandonedCartMinutes: parseNumber(process.env.ABANDONED_CART_MINUTES, 30),
+  keepAliveUrl: process.env.KEEP_ALIVE_URL ?? '',
+  whatsapp: {
+    provider: (process.env.WHATSAPP_PROVIDER ?? 'mock') as 'mock' | 'meta' | 'twilio' | 'callmebot',
+    adminPhone: process.env.WHATSAPP_ADMIN_PHONE ?? '',
+    metaToken: process.env.META_WA_TOKEN ?? '',
+    metaPhoneNumberId: process.env.META_WA_PHONE_NUMBER_ID ?? '',
+    metaVerifyToken: process.env.META_WA_VERIFY_TOKEN ?? 'aether_wa_verify_token',
+    twilioAccountSid: process.env.TWILIO_ACCOUNT_SID ?? '',
+    twilioAuthToken: process.env.TWILIO_AUTH_TOKEN ?? '',
+    twilioWhatsappFrom: process.env.TWILIO_WHATSAPP_FROM ?? 'whatsapp:+14155238886',
+    callmebotApiKey: process.env.CALLMEBOT_API_KEY ?? '',
+  },
 };

@@ -16,15 +16,32 @@ async function bootstrap() {
     }
 
     const app = createApp();
+    let keepAliveTimer: NodeJS.Timeout | null = null;
+
     const server = app.listen(env.port, () => {
       logger.info(`Backend server listening on http://localhost:${env.port}`, {
         env: env.nodeEnv,
         memoryDb: isMemoryDbActive(),
+        whatsappProvider: env.whatsapp.provider,
       });
+
+      if (env.keepAliveUrl) {
+        keepAliveTimer = setInterval(() => {
+          fetch(env.keepAliveUrl)
+            .then((r) => logger.debug('Keep-alive ping sent', { status: r.status }))
+            .catch((e) =>
+              logger.warn('Keep-alive ping failed', {
+                error: e instanceof Error ? e.message : String(e),
+              })
+            );
+        }, 14 * 60 * 1000);
+        keepAliveTimer.unref();
+      }
     });
 
     const shutdown = async (signal: string) => {
       logger.info(`Received ${signal}, shutting down gracefully...`);
+      if (keepAliveTimer) clearInterval(keepAliveTimer);
       server.close(async () => {
         await queueManager.shutdown();
         await disconnectDatabase();
