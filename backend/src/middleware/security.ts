@@ -84,8 +84,12 @@ export function csrfProtectionMiddleware(
     return next();
   }
 
-  // Webhook calls are signed via HMAC, not browser cookies
-  if (req.path.startsWith('/api/webhooks')) {
+  // Webhook calls are signed via HMAC; login & register issue fresh sessions
+  if (
+    req.path.startsWith('/api/webhooks') ||
+    req.path === '/api/auth/login' ||
+    req.path === '/api/auth/register'
+  ) {
     return next();
   }
 

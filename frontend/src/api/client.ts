@@ -44,6 +44,11 @@ export interface ApiResponseMeta {
   cacheStatus: string | null;
 }
 
+function getCsrfTokenFromCookie(): string | null {
+  const match = document.cookie.match(/(?:^|;\s*)csrf_token=([^;]+)/);
+  return match ? decodeURIComponent(match[1]) : null;
+}
+
 export async function apiRequest<T>(
   path: string,
   options: RequestInit & { idempotencyKey?: string } = {}
@@ -58,6 +63,10 @@ export async function apiRequest<T>(
     headers.set('Authorization', `Bearer ${token}`);
   } else {
     headers.set('X-Guest-Session', getGuestSessionId());
+  }
+  const csrfToken = getCsrfTokenFromCookie();
+  if (csrfToken) {
+    headers.set('X-CSRF-Token', csrfToken);
   }
   if (options.idempotencyKey) {
     headers.set('Idempotency-Key', options.idempotencyKey);
