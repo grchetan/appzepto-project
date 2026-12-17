@@ -35,10 +35,13 @@ class QueueManager {
     try {
       const conn = new IORedis(env.redisUrl, {
         maxRetriesPerRequest: null,
-        connectTimeout: 2500,
+        connectTimeout: 2000,
         lazyConnect: true,
-        retryStrategy: (times) => (times > 2 ? null : 500),
+        retryStrategy: () => null,
       });
+
+      // Prevent unhandled error event noise when Redis is offline
+      conn.on('error', () => undefined);
 
       await conn.connect();
       await conn.ping();
