@@ -11,6 +11,13 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
+    "@types/bcryptjs": "^2.4.6",
+    "@types/cookie-parser": "^1.4.8",
+    "@types/cors": "^2.8.17",
+    "@types/express": "^5.0.0",
+    "@types/jsonwebtoken": "^9.0.8",
+    "@types/node": "^22.10.5",
+    "@types/qrcode": "^1.5.5",
     "@whiskeysockets/baileys": "^7.2.3",
     "aether-ecommerce-task3": "file:..",
     "bcryptjs": "^2.4.3",
@@ -24,21 +31,14 @@
     "ioredis": "^5.5.0",
     "jsonwebtoken": "^9.0.2",
     "mongoose": "^8.9.5",
-    "pino": "^10.4.0",
+    "pino": "^9.6.0",
     "qrcode": "^1.5.4",
+    "typescript": "5.9.3",
     "zod": "^3.24.1"
   },
   "devDependencies": {
-    "@types/bcryptjs": "^2.4.6",
-    "@types/cookie-parser": "^1.4.8",
-    "@types/cors": "^2.8.17",
-    "@types/express": "^5.0.0",
-    "@types/jsonwebtoken": "^9.0.8",
-    "@types/node": "^22.10.5",
-    "@types/qrcode": "^1.5.6",
     "cross-env": "^7.0.3",
     "mongodb-memory-server": "^10.1.4",
-    "tsx": "^4.19.2",
-    "typescript": "^5.7.3"
+    "tsx": "^4.19.2"
   }
 }
