@@ -2,6 +2,7 @@ import { env } from '../config/env';
 import { logger } from '../config/logger';
 import { JobLog } from '../models/JobLog';
 import { IOrder } from '../models/Order';
+import { baileysManager } from './baileysManager';
 
 function normalizePhone(phone: string): string {
   const digits = phone.replace(/[^\d+]/g, '');
@@ -57,6 +58,18 @@ export async function sendWhatsAppMessage(
   }
 
   try {
+    if ((provider === 'baileys' || baileysManager.isConnected()) && baileysManager.isConnected()) {
+      const sent = await baileysManager.sendMessage(targetPhone, text);
+      await JobLog.create({
+        jobType: 'ORDER_WHATSAPP_NOTIFICATION',
+        queueBackend: 'in-memory',
+        referenceId,
+        status: 'COMPLETED',
+        details: { provider: 'baileys-qr', to: targetPhone, messageId: sent.messageId },
+      });
+      return { sent: true, provider: 'baileys', details: sent };
+    }
+
     if (provider === 'meta' && env.whatsapp.metaToken && env.whatsapp.metaPhoneNumberId) {
       const resp = await fetch(
         `https://graph.facebook.com/v21.0/${env.whatsapp.metaPhoneNumberId}/messages`,

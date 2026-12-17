@@ -6,6 +6,8 @@ import { validateBody } from '../middleware/validate';
 import { JobLog } from '../models/JobLog';
 import { Order } from '../models/Order';
 import { Product } from '../models/Product';
+import { env } from '../config/env';
+import { baileysManager } from '../services/baileysManager';
 import { sendWhatsAppMessage } from '../services/whatsappService';
 import { catalogCache } from '../utils/cache';
 
@@ -185,6 +187,47 @@ router.post(
 const testWhatsAppSchema = z.object({
   phone: z.string().min(8).max(24),
   message: z.string().min(2).max(500).optional(),
+});
+
+router.get('/whatsapp/status', (_req: Request, res: Response) => {
+  res.json({
+    success: true,
+    data: {
+      provider: env.whatsapp.provider,
+      ...baileysManager.getSnapshot(),
+    },
+  });
+});
+
+router.post('/whatsapp/connect', async (req: Request, res: Response, next: NextFunction) => {
+  try {
+    const reset = Boolean(req.body?.reset);
+    const snapshot = await baileysManager.start(reset);
+    res.json({
+      success: true,
+      data: {
+        provider: env.whatsapp.provider,
+        ...snapshot,
+      },
+    });
+  } catch (err) {
+    next(err);
+  }
+});
+
+router.post('/whatsapp/disconnect', async (_req: Request, res: Response, next: NextFunction) => {
+  try {
+    await baileysManager.clearSession();
+    res.json({
+      success: true,
+      data: {
+        provider: env.whatsapp.provider,
+        ...baileysManager.getSnapshot(),
+      },
+    });
+  } catch (err) {
+    next(err);
+  }
 });
 
 router.post(

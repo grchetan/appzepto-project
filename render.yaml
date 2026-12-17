@@ -23,7 +23,7 @@ services:
       - key: WEBHOOK_SECRET
         generateValue: true
       - key: WHATSAPP_PROVIDER
-        value: mock
+        value: baileys
       - key: WHATSAPP_ADMIN_PHONE
         sync: false
       - key: META_WA_TOKEN

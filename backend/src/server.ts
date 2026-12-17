@@ -4,6 +4,7 @@ import { env } from './config/env';
 import { logger } from './config/logger';
 import { queueManager } from './jobs/queueManager';
 import { seedDatabase } from './seed';
+import { baileysManager } from './services/baileysManager';
 
 async function bootstrap() {
   try {
@@ -13,6 +14,11 @@ async function bootstrap() {
     // Auto-seed sample catalog and demo accounts if database is empty or running in memory mode
     if (isMemoryDbActive() || env.nodeEnv === 'development') {
       await seedDatabase();
+    }
+
+    // Auto-restore WhatsApp QR session from MongoDB if previously scanned
+    if (await baileysManager.hasSavedSession()) {
+      void baileysManager.start(false);
     }
 
     const app = createApp();

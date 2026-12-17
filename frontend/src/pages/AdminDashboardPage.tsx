@@ -78,6 +78,13 @@ export function AdminDashboardPage() {
   const [inspectOrder, setInspectOrder] = useState<Order | null>(null);
   const [showNewProduct, setShowNewProduct] = useState(false);
   const [testWaPhone, setTestWaPhone] = useState('+91');
+  const [waState, setWaState] = useState<{
+    provider: string;
+    status: 'disconnected' | 'connecting' | 'qr_ready' | 'connected';
+    qrDataUrl: string | null;
+    connectedPhone: string | null;
+    lastError: string | null;
+  } | null>(null);
 
   const [newProd, setNewProd] = useState({
     name: '',
@@ -127,6 +134,70 @@ export function AdminDashboardPage() {
     const timer = setInterval(() => void loadDashboard(true), 8000);
     return () => clearInterval(timer);
   }, [user, loadDashboard]);
+
+  const loadWaStatus = useCallback(async () => {
+    try {
+      const res = await apiRequest<{
+        provider: string;
+        status: 'disconnected' | 'connecting' | 'qr_ready' | 'connected';
+        qrDataUrl: string | null;
+        connectedPhone: string | null;
+        lastError: string | null;
+      }>('/admin/whatsapp/status');
+      setWaState(res.data);
+    } catch {
+      // ignore
+    }
+  }, []);
+
+  useEffect(() => {
+    if (user?.role !== 'ADMIN' || tab !== 'jobs') return;
+    void loadWaStatus();
+    const timer = setInterval(() => void loadWaStatus(), 2500);
+    return () => clearInterval(timer);
+  }, [user, tab, loadWaStatus]);
+
+  const handleConnectQR = async (reset = false) => {
+    setFeedback(null);
+    try {
+      const res = await apiRequest<{
+        provider: string;
+        status: 'disconnected' | 'connecting' | 'qr_ready' | 'connected';
+        qrDataUrl: string | null;
+        connectedPhone: string | null;
+        lastError: string | null;
+      }>('/admin/whatsapp/connect', {
+        method: 'POST',
+        body: JSON.stringify({ reset }),
+      });
+      setWaState(res.data);
+    } catch (err) {
+      setFeedback({
+        type: 'err',
+        msg: err instanceof ApiError ? err.message : 'Unable to start WhatsApp QR session',
+      });
+    }
+  };
+
+  const handleDisconnectQR = async () => {
+    setFeedback(null);
+    try {
+      const res = await apiRequest<{
+        provider: string;
+        status: 'disconnected' | 'connecting' | 'qr_ready' | 'connected';
+        qrDataUrl: string | null;
+        connectedPhone: string | null;
+        lastError: string | null;
+      }>('/admin/whatsapp/disconnect', { method: 'POST' });
+      setWaState(res.data);
+      setFeedback({ type: 'ok', msg: 'WhatsApp session disconnected.' });
+    } catch (err) {
+      setFeedback({
+        type: 'err',
+        msg: err instanceof ApiError ? err.message : 'Disconnect failed',
+      });
+    }
+  };
 
   const handleTransition = async (orderId: string, nextStatus: OrderStatus) => {
     setFeedback(null);
@@ -832,6 +903,82 @@ export function AdminDashboardPage() {
                   </div>
                 </div>
               </div>
+            </div>
+
+            {/* WhatsApp QR Scanner Card */}
+            <div className="rounded-2xl border border-[#E2DDD5] bg-white p-5">
+              <div className="flex flex-wrap items-center justify-between gap-4">
+                <div>
+                  <h3 className="text-sm font-semibold text-[#141413]">
+                    WhatsApp QR Connect (Personal Number via Baileys)
+                  </h3>
+                  <p className="mt-0.5 text-xs text-[#66625B]">
+                    Scan once with WhatsApp → Linked Devices. Session persists in MongoDB.
+                  </p>
+                </div>
+
+                <div className="flex items-center gap-2">
+                  <span
+                    className={`font-mono-tech rounded-full border px-3 py-1 text-[10px] font-semibold uppercase ${
+                      waState?.status === 'connected'
+                        ? 'border-emerald-200 bg-emerald-50 text-emerald-800'
+                        : waState?.status === 'qr_ready'
+                          ? 'border-amber-200 bg-amber-50 text-amber-800'
+                          : 'border-[#E2DDD5] bg-[#FAF8F5] text-[#66625B]'
+                    }`}
+                  >
+                    {waState?.status ?? 'disconnected'}
+                    {waState?.connectedPhone ? ` · ${waState.connectedPhone}` : ''}
+                  </span>
+
+                  {waState?.status !== 'connected' ? (
+                    <button
+                      type="button"
+                      onClick={() => void handleConnectQR(false)}
+                      className="rounded-xl bg-[#141413] px-3.5 py-2 text-xs font-semibold text-white hover:bg-[#C85A32] cursor-pointer"
+                    >
+                      Generate QR Code
+                    </button>
+                  ) : (
+                    <button
+                      type="button"
+                      onClick={() => void handleDisconnectQR()}
+                      className="rounded-xl border border-red-200 bg-red-50 px-3.5 py-2 text-xs font-semibold text-red-700 hover:bg-red-100 cursor-pointer"
+                    >
+                      Disconnect
+                    </button>
+                  )}
+
+                  {waState?.status === 'qr_ready' && (
+                    <button
+                      type="button"
+                      onClick={() => void handleConnectQR(true)}
+                      className="rounded-xl border border-[#E2DDD5] bg-[#FAF8F5] px-3 py-2 text-xs font-medium text-[#141413] cursor-pointer"
+                    >
+                      Reset QR
+                    </button>
+                  )}
+                </div>
+              </div>
+
+              {waState?.lastError && (
+                <p className="mt-3 rounded-lg bg-amber-50 px-3 py-2 text-xs text-amber-800">
+                  {waState.lastError}
+                </p>
+              )}
+
+              {waState?.qrDataUrl && (
+                <div className="mt-4 flex flex-col items-center rounded-2xl border border-[#E2DDD5] bg-[#FAF8F5] p-6">
+                  <img
+                    src={waState.qrDataUrl}
+                    alt="WhatsApp Link QR Code"
+                    className="h-56 w-56 rounded-xl border border-[#E2DDD5] bg-white p-2 shadow-sm"
+                  />
+                  <p className="mt-3 text-xs font-medium text-[#141413]">
+                    Open WhatsApp on your phone → Linked Devices → Link a Device → Scan this QR
+                  </p>
+                </div>
+              )}
             </div>
 
             <div className="rounded-2xl border border-[#E2DDD5] bg-white p-5">

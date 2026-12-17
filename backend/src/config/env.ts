@@ -28,7 +28,12 @@ export const env = {
   abandonedCartMinutes: parseNumber(process.env.ABANDONED_CART_MINUTES, 30),
   keepAliveUrl: process.env.KEEP_ALIVE_URL ?? '',
   whatsapp: {
-    provider: (process.env.WHATSAPP_PROVIDER ?? 'mock') as 'mock' | 'meta' | 'twilio' | 'callmebot',
+    provider: (process.env.WHATSAPP_PROVIDER ?? 'baileys') as
+      | 'baileys'
+      | 'mock'
+      | 'meta'
+      | 'twilio'
+      | 'callmebot',
     adminPhone: process.env.WHATSAPP_ADMIN_PHONE ?? '',
     metaToken: process.env.META_WA_TOKEN ?? '',
     metaPhoneNumberId: process.env.META_WA_PHONE_NUMBER_ID ?? '',
