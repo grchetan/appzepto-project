@@ -49,17 +49,17 @@ const NEXT_FULFILLMENT_ACTION: Partial<
   PAID: {
     next: 'PROCESSING',
     label: 'Mark Processing',
-    style: 'bg-indigo-600 hover:bg-indigo-500 text-white',
+    style: 'bg-indigo-600 hover:bg-indigo-700 text-white',
   },
   PROCESSING: {
     next: 'SHIPPED',
     label: 'Mark Shipped',
-    style: 'bg-violet-600 hover:bg-violet-500 text-white',
+    style: 'bg-violet-600 hover:bg-violet-700 text-white',
   },
   SHIPPED: {
     next: 'DELIVERED',
     label: 'Mark Fulfilled / Delivered',
-    style: 'bg-emerald-600 hover:bg-emerald-500 text-white',
+    style: 'bg-[#2D6A4F] hover:bg-[#1B4332] text-white',
   },
 };
 
@@ -292,15 +292,15 @@ export function AdminDashboardPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#141413] text-stone-100 pb-16">
-      <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8 space-y-8">
+    <div className="min-h-screen bg-[#FAF8F5] text-[#141413] pb-16">
+      <div className="mx-auto max-w-[1440px] px-4 py-8 sm:px-6 lg:px-10 space-y-8">
         {/* Header + Filters */}
-        <div className="flex flex-wrap items-end justify-between gap-4 border-b border-stone-800 pb-6">
+        <div className="flex flex-wrap items-end justify-between gap-4 border-b border-[#E2DDD5] pb-6">
           <div>
-            <span className="font-mono-tech text-[11px] uppercase tracking-[0.2em] text-[#E8845C]">
+            <span className="font-mono-tech text-[11px] uppercase tracking-[0.2em] text-[#C85A32]">
               OPERATIONS &amp; FULFILLMENT TELEMETRY (INR)
             </span>
-            <h1 className="font-serif-display mt-1 text-4xl text-white">Admin Console</h1>
+            <h1 className="font-serif-display mt-1 text-4xl text-[#141413]">Admin Console</h1>
           </div>
 
           <div className="flex flex-wrap items-center gap-2.5 text-xs">
@@ -308,14 +308,14 @@ export function AdminDashboardPage() {
               type="date"
               value={fromDate}
               onChange={(e) => setFromDate(e.target.value)}
-              className="rounded-lg border border-stone-700 bg-stone-900 px-3 py-2 text-stone-200"
+              className="rounded-xl border border-[#E2DDD5] bg-white px-3 py-2 text-[#141413] focus:border-[#141413] focus:outline-none"
             />
-            <span className="text-stone-500">to</span>
+            <span className="text-[#66625B]">to</span>
             <input
               type="date"
               value={toDate}
               onChange={(e) => setToDate(e.target.value)}
-              className="rounded-lg border border-stone-700 bg-stone-900 px-3 py-2 text-stone-200"
+              className="rounded-xl border border-[#E2DDD5] bg-white px-3 py-2 text-[#141413] focus:border-[#141413] focus:outline-none"
             />
             {(fromDate || toDate) && (
               <button
@@ -324,7 +324,7 @@ export function AdminDashboardPage() {
                   setFromDate('');
                   setToDate('');
                 }}
-                className="rounded-lg border border-stone-700 px-3 py-2 text-stone-300 hover:bg-stone-800 cursor-pointer"
+                className="rounded-xl border border-[#E2DDD5] bg-white px-3 py-2 text-[#141413] hover:bg-[#EFECE6] cursor-pointer"
               >
                 Reset
               </button>
@@ -332,9 +332,9 @@ export function AdminDashboardPage() {
             <button
               type="button"
               onClick={() => void loadDashboard(true)}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-stone-700 bg-stone-900 px-3 py-2 text-stone-200 hover:bg-stone-800 cursor-pointer"
+              className="inline-flex items-center gap-1.5 rounded-xl border border-[#E2DDD5] bg-white px-3.5 py-2 font-semibold text-[#141413] hover:border-[#141413] cursor-pointer"
             >
-              <RefreshCw className="h-3.5 w-3.5 text-[#E8845C]" />
+              <RefreshCw className="h-3.5 w-3.5 text-[#C85A32]" />
               Refresh
             </button>
           </div>
@@ -342,10 +342,10 @@ export function AdminDashboardPage() {
 
         {feedback && (
           <div
-            className={`rounded-xl border px-4 py-3 text-xs ${
+            className={`rounded-xl border px-4 py-3 text-xs font-medium ${
               feedback.type === 'ok'
-                ? 'border-emerald-500/40 bg-emerald-950/60 text-emerald-300'
-                : 'border-red-500/40 bg-red-950/60 text-red-300'
+                ? 'border-[#2D6A4F]/30 bg-[#2D6A4F]/10 text-[#1B4332]'
+                : 'border-red-200 bg-red-50 text-red-700'
             }`}
           >
             {feedback.msg}
@@ -359,44 +359,53 @@ export function AdminDashboardPage() {
               label: 'Total Revenue',
               value: formatINR(data?.metrics.revenue ?? 0),
               icon: IndianRupee,
-              accent: 'text-emerald-400',
+              accent: 'text-[#2D6A4F]',
+              bg: 'bg-[#2D6A4F]/10',
             },
             {
               label: 'Total Orders',
               value: String(data?.metrics.totalOrders ?? 0),
               icon: ShoppingCart,
-              accent: 'text-sky-400',
+              accent: 'text-sky-700',
+              bg: 'bg-sky-50',
             },
             {
               label: 'Pending / In-Flight',
               value: String(data?.metrics.pendingOrders ?? 0),
               icon: Activity,
-              accent: 'text-amber-400',
+              accent: 'text-amber-700',
+              bg: 'bg-amber-50',
             },
             {
               label: 'Failed Payments',
               value: String(data?.metrics.failedPayments ?? 0),
               icon: AlertTriangle,
-              accent: 'text-red-400',
+              accent: 'text-red-600',
+              bg: 'bg-red-50',
             },
             {
               label: 'Low-Stock Products',
               value: String(data?.metrics.lowStockCount ?? 0),
               icon: Box,
-              accent: 'text-[#E8845C]',
+              accent: 'text-[#C85A32]',
+              bg: 'bg-[#C85A32]/10',
             },
           ].map((kpi) => {
             const Icon = kpi.icon;
             return (
               <div
                 key={kpi.label}
-                className="rounded-2xl border border-stone-800 bg-stone-900/80 p-5"
+                className="rounded-2xl border border-[#E2DDD5] bg-white p-5 shadow-2xs"
               >
-                <div className="flex items-center justify-between text-xs text-stone-400">
+                <div className="flex items-center justify-between text-xs font-medium text-[#66625B]">
                   <span>{kpi.label}</span>
-                  <Icon className={`h-4 w-4 ${kpi.accent}`} />
+                  <span className={`rounded-lg p-1.5 ${kpi.bg}`}>
+                    <Icon className={`h-4 w-4 ${kpi.accent}`} />
+                  </span>
                 </div>
-                <p className="font-mono-tech mt-3 text-2xl font-bold text-white">{kpi.value}</p>
+                <p className="font-mono-tech mt-3 text-2xl font-bold text-[#141413]">
+                  {kpi.value}
+                </p>
               </div>
             );
           })}
@@ -404,13 +413,13 @@ export function AdminDashboardPage() {
 
         {/* Chart + Top Products */}
         <div className="grid gap-6 lg:grid-cols-3">
-          <div className="lg:col-span-2 rounded-2xl border border-stone-800 bg-stone-900/80 p-6">
+          <div className="lg:col-span-2 rounded-2xl border border-[#E2DDD5] bg-white p-6">
             <div className="mb-4 flex items-center justify-between">
-              <div className="flex items-center gap-2 text-sm font-semibold text-white">
-                <BarChart3 className="h-4 w-4 text-[#E8845C]" />
+              <div className="flex items-center gap-2 text-sm font-semibold text-[#141413]">
+                <BarChart3 className="h-4 w-4 text-[#C85A32]" />
                 <span>Revenue Analytics (₹)</span>
               </div>
-              <span className="font-mono-tech text-[10px] text-stone-400">
+              <span className="font-mono-tech text-[10px] text-[#66625B]">
                 PAID + FULFILLED ORDERS
               </span>
             </div>
@@ -420,54 +429,55 @@ export function AdminDashboardPage() {
                 <ResponsiveContainer width="100%" height="100%">
                   <AreaChart data={data.salesAnalytics}>
                     <defs>
-                      <linearGradient id="revGrad" x1="0" y1="0" x2="0" y2="1">
-                        <stop offset="5%" stopColor="#C85A32" stopOpacity={0.5} />
-                        <stop offset="95%" stopColor="#C85A32" stopOpacity={0} />
+                      <linearGradient id="revGradLight" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="5%" stopColor="#C85A32" stopOpacity={0.35} />
+                        <stop offset="95%" stopColor="#C85A32" stopOpacity={0.02} />
                       </linearGradient>
                     </defs>
-                    <CartesianGrid strokeDasharray="3 3" stroke="#292524" />
-                    <XAxis dataKey="date" stroke="#78716c" fontSize={11} />
-                    <YAxis stroke="#78716c" fontSize={11} />
+                    <CartesianGrid strokeDasharray="3 3" stroke="#E2DDD5" />
+                    <XAxis dataKey="date" stroke="#66625B" fontSize={11} />
+                    <YAxis stroke="#66625B" fontSize={11} />
                     <Tooltip
                       contentStyle={{
-                        backgroundColor: '#1c1917',
-                        border: '1px solid #44403c',
-                        borderRadius: '10px',
+                        backgroundColor: '#FFFFFF',
+                        border: '1px solid #E2DDD5',
+                        borderRadius: '12px',
                         fontSize: '12px',
+                        color: '#141413',
                       }}
                     />
                     <Area
                       type="monotone"
                       dataKey="revenue"
-                      stroke="#E8845C"
-                      strokeWidth={2}
-                      fill="url(#revGrad)"
+                      stroke="#C85A32"
+                      strokeWidth={2.5}
+                      fill="url(#revGradLight)"
                     />
                   </AreaChart>
                 </ResponsiveContainer>
               ) : (
-                <div className="flex h-full items-center justify-center text-xs text-stone-500">
+                <div className="flex h-full items-center justify-center text-xs text-[#66625B]">
                   {loading ? 'Loading chart...' : 'No paid orders in selected date range.'}
                 </div>
               )}
             </div>
           </div>
 
-          <div className="rounded-2xl border border-stone-800 bg-stone-900/80 p-6">
-            <h2 className="text-sm font-semibold text-white">Top Performing Products</h2>
+          <div className="rounded-2xl border border-[#E2DDD5] bg-white p-6">
+            <h2 className="text-sm font-semibold text-[#141413]">Top Performing Products</h2>
             <div className="mt-4 space-y-3">
               {data?.topProducts.map((p) => (
                 <div
                   key={p._id}
-                  className="flex items-center justify-between rounded-xl border border-stone-800 bg-stone-950/60 px-3.5 py-2.5 text-xs"
+                  className="flex items-center justify-between rounded-xl border border-[#E2DDD5] bg-[#FAF8F5] px-3.5 py-2.5 text-xs"
                 >
                   <div className="min-w-0">
-                    <p className="truncate font-semibold text-stone-100">{p.name}</p>
-                    <p className="font-mono-tech text-[10px] text-stone-400">
+                    <p className="truncate font-semibold text-[#141413]">{p.name}</p>
+                    <p className="font-mono-tech text-[10px] text-[#66625B]">
                       {p.sku} · {formatINR(p.price)}
                     </p>
                   </div>
-                  <span className="font-mono-tech shrink-0 rounded-full bg-stone-800 px-2.5 py-1 text-[10px] text-[#E8845C]">
+                  <span className="font-mono-tech shrink-0 rounded-full bg-white border border-[#E2DDD5] px-2.5 py-1 text-[10px] font-semibold text-[#C85A32]">
                     {p.totalSold} sold
                   </span>
                 </div>
@@ -477,8 +487,8 @@ export function AdminDashboardPage() {
         </div>
 
         {/* Navigation Tabs */}
-        <div className="flex flex-wrap items-center justify-between gap-4 border-b border-stone-800 pb-3">
-          <div className="flex gap-2">
+        <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#E2DDD5] pb-3">
+          <div className="flex flex-wrap gap-2">
             {(
               [
                 ['orders', 'Orders & Fulfillment'],
@@ -492,8 +502,8 @@ export function AdminDashboardPage() {
                 onClick={() => setTab(key)}
                 className={`rounded-xl px-4 py-2 text-xs font-semibold transition-colors cursor-pointer ${
                   tab === key
-                    ? 'bg-[#C85A32] text-white'
-                    : 'bg-stone-900 text-stone-300 hover:bg-stone-800'
+                    ? 'bg-[#141413] text-white'
+                    : 'border border-[#E2DDD5] bg-white text-[#66625B] hover:border-[#141413] hover:text-[#141413]'
                 }`}
               >
                 {label}
@@ -505,7 +515,7 @@ export function AdminDashboardPage() {
             <button
               type="button"
               onClick={() => setShowNewProduct(true)}
-              className="inline-flex items-center gap-1.5 rounded-xl bg-white px-4 py-2 text-xs font-semibold text-[#141413] hover:bg-[#E8845C] hover:text-white cursor-pointer"
+              className="inline-flex items-center gap-1.5 rounded-xl bg-[#C85A32] px-4 py-2 text-xs font-semibold text-white hover:bg-[#141413] transition-colors cursor-pointer"
             >
               <Plus className="h-3.5 w-3.5" />
               New Product (Multi-Size)
@@ -517,63 +527,65 @@ export function AdminDashboardPage() {
         {tab === 'orders' && (
           <div className="space-y-4">
             <div className="relative max-w-sm">
-              <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-stone-500" />
+              <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#66625B]" />
               <input
                 type="text"
                 value={orderSearch}
                 onChange={(e) => setOrderSearch(e.target.value)}
                 placeholder="Search order #, status, customer..."
-                className="w-full rounded-xl border border-stone-700 bg-stone-900 py-2 pl-9 pr-3 text-xs text-stone-100 placeholder-stone-500"
+                className="w-full rounded-xl border border-[#E2DDD5] bg-white py-2.5 pl-9 pr-3 text-xs text-[#141413] placeholder-[#66625B] focus:border-[#141413] focus:outline-none"
               />
             </div>
 
-            <div className="overflow-x-auto rounded-2xl border border-stone-800 bg-stone-900/80">
+            <div className="overflow-x-auto rounded-2xl border border-[#E2DDD5] bg-white">
               <table className="w-full text-left text-xs">
-                <thead className="border-b border-stone-800 text-[11px] uppercase tracking-wider text-stone-400">
+                <thead className="border-b border-[#E2DDD5] bg-[#FAF8F5] text-[11px] uppercase tracking-wider text-[#66625B]">
                   <tr>
-                    <th className="px-4 py-3">Order &amp; Items</th>
-                    <th className="px-4 py-3">Ordered By (Customer)</th>
-                    <th className="px-4 py-3">Amount &amp; Payment</th>
-                    <th className="px-4 py-3">Status</th>
-                    <th className="px-4 py-3">Quick Fulfillment / State</th>
-                    <th className="px-4 py-3 text-right">Details</th>
+                    <th className="px-4 py-3.5">Order &amp; Items</th>
+                    <th className="px-4 py-3.5">Ordered By (Customer)</th>
+                    <th className="px-4 py-3.5">Amount &amp; Payment</th>
+                    <th className="px-4 py-3.5">Status</th>
+                    <th className="px-4 py-3.5">Quick Fulfillment / State</th>
+                    <th className="px-4 py-3.5 text-right">Details</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-stone-800/80">
+                <tbody className="divide-y divide-[#E2DDD5]/70">
                   {data?.orders.map((order) => {
                     const cust = getCustomerDisplay(order);
                     const quickAction = NEXT_FULFILLMENT_ACTION[order.status];
                     return (
-                      <tr key={order._id} className="hover:bg-stone-800/30">
-                        <td className="px-4 py-3">
-                          <div className="font-mono-tech font-semibold text-white">
+                      <tr key={order._id} className="hover:bg-[#FAF8F5]/80">
+                        <td className="px-4 py-3.5">
+                          <div className="font-mono-tech font-bold text-[#141413]">
                             {order.orderNumber}
                           </div>
-                          <div className="mt-0.5 text-[11px] text-stone-400">
-                            {order.items.map((i) => `${i.productName} (${i.size}×${i.quantity})`).join(', ')}
+                          <div className="mt-0.5 text-[11px] text-[#66625B]">
+                            {order.items
+                              .map((i) => `${i.productName} (${i.size}×${i.quantity})`)
+                              .join(', ')}
                           </div>
                         </td>
-                        <td className="px-4 py-3">
-                          <div className="font-semibold text-stone-100">{cust.name}</div>
-                          <div className="font-mono-tech text-[10px] text-stone-400">
+                        <td className="px-4 py-3.5">
+                          <div className="font-semibold text-[#141413]">{cust.name}</div>
+                          <div className="font-mono-tech text-[10px] text-[#66625B]">
                             {cust.email} · {cust.phone}
                           </div>
-                          <div className="text-[10px] text-stone-500">
+                          <div className="text-[10px] text-[#66625B]">
                             Ship to: {order.shippingAddress.city}, {order.shippingAddress.state}
                           </div>
                         </td>
-                        <td className="px-4 py-3">
-                          <div className="font-mono-tech font-semibold text-stone-100">
+                        <td className="px-4 py-3.5">
+                          <div className="font-mono-tech font-semibold text-[#141413]">
                             {formatINR(order.pricing.total)}
                           </div>
-                          <div className="font-mono-tech text-[10px] text-stone-400">
+                          <div className="font-mono-tech text-[10px] text-[#66625B]">
                             {order.paymentInfo.method || 'CARD'} · {order.paymentInfo.status}
                           </div>
                         </td>
-                        <td className="px-4 py-3">
+                        <td className="px-4 py-3.5">
                           <StatusBadge status={order.status} />
                         </td>
-                        <td className="px-4 py-3">
+                        <td className="px-4 py-3.5">
                           <div className="flex flex-wrap items-center gap-2">
                             {quickAction && (
                               <button
@@ -590,7 +602,7 @@ export function AdminDashboardPage() {
                               onChange={(e) =>
                                 void handleTransition(order._id, e.target.value as OrderStatus)
                               }
-                              className="rounded-lg border border-stone-700 bg-stone-950 px-2 py-1.5 text-[11px] text-stone-200"
+                              className="rounded-lg border border-[#E2DDD5] bg-[#FAF8F5] px-2 py-1.5 text-[11px] text-[#141413]"
                             >
                               {ALL_STATUSES.map((s) => (
                                 <option key={s} value={s}>
@@ -600,11 +612,11 @@ export function AdminDashboardPage() {
                             </select>
                           </div>
                         </td>
-                        <td className="px-4 py-3 text-right">
+                        <td className="px-4 py-3.5 text-right">
                           <button
                             type="button"
                             onClick={() => setInspectOrder(order)}
-                            className="inline-flex items-center gap-1 rounded-lg border border-stone-700 bg-stone-950 px-2.5 py-1.5 text-[11px] text-stone-200 hover:border-stone-500 cursor-pointer"
+                            className="inline-flex items-center gap-1 rounded-lg border border-[#E2DDD5] bg-[#FAF8F5] px-2.5 py-1.5 text-[11px] font-medium text-[#141413] hover:border-[#141413] cursor-pointer"
                           >
                             <Eye className="h-3 w-3" />
                             View
@@ -623,36 +635,36 @@ export function AdminDashboardPage() {
         {tab === 'catalog' && (
           <div className="space-y-6">
             <div className="relative max-w-sm">
-              <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-stone-500" />
+              <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#66625B]" />
               <input
                 type="text"
                 value={productSearch}
                 onChange={(e) => setProductSearch(e.target.value)}
                 placeholder="Search products by name, SKU, category..."
-                className="w-full rounded-xl border border-stone-700 bg-stone-900 py-2 pl-9 pr-3 text-xs text-stone-100 placeholder-stone-500"
+                className="w-full rounded-xl border border-[#E2DDD5] bg-white py-2.5 pl-9 pr-3 text-xs text-[#141413] placeholder-[#66625B] focus:border-[#141413] focus:outline-none"
               />
             </div>
 
             {data && data.lowStockProducts.length > 0 && (
-              <div className="rounded-2xl border border-amber-500/30 bg-amber-950/25 p-5">
-                <h3 className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-amber-300">
-                  <AlertTriangle className="h-4 w-4" />
+              <div className="rounded-2xl border border-amber-300 bg-amber-50 p-5">
+                <h3 className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-amber-900">
+                  <AlertTriangle className="h-4 w-4 text-amber-700" />
                   Low-Stock Variants (≤ 5 units)
                 </h3>
-                <div className="mt-3 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
+                <div className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
                   {data.lowStockProducts.map((item) => (
                     <div
                       key={item._id}
-                      className="rounded-xl border border-amber-500/20 bg-stone-900/90 p-3 text-xs"
+                      className="rounded-xl border border-amber-200 bg-white p-3.5 text-xs"
                     >
-                      <p className="font-semibold text-white">{item.name}</p>
+                      <p className="font-semibold text-[#141413]">{item.name}</p>
                       <div className="mt-1.5 space-y-1">
                         {item.lowVariants.map((v) => (
                           <div key={v._id} className="flex justify-between font-mono-tech text-[11px]">
-                            <span className="text-stone-400">
+                            <span className="text-[#66625B]">
                               {v.size}/{v.color}
                             </span>
-                            <span className="text-amber-400">{v.stock} left</span>
+                            <span className="font-semibold text-amber-700">{v.stock} left</span>
                           </div>
                         ))}
                       </div>
@@ -662,52 +674,56 @@ export function AdminDashboardPage() {
               </div>
             )}
 
-            <div className="overflow-x-auto rounded-2xl border border-stone-800 bg-stone-900/80">
+            <div className="overflow-x-auto rounded-2xl border border-[#E2DDD5] bg-white">
               <table className="w-full text-left text-xs">
-                <thead className="border-b border-stone-800 text-[11px] uppercase tracking-wider text-stone-400">
+                <thead className="border-b border-[#E2DDD5] bg-[#FAF8F5] text-[11px] uppercase tracking-wider text-[#66625B]">
                   <tr>
-                    <th className="px-4 py-3">SKU</th>
-                    <th className="px-4 py-3">Product &amp; Sizes</th>
-                    <th className="px-4 py-3">Category</th>
-                    <th className="px-4 py-3">Price</th>
-                    <th className="px-4 py-3">Total Stock</th>
-                    <th className="px-4 py-3">Reserved</th>
-                    <th className="px-4 py-3 text-right">Actions</th>
+                    <th className="px-4 py-3.5">SKU</th>
+                    <th className="px-4 py-3.5">Product &amp; Sizes</th>
+                    <th className="px-4 py-3.5">Category</th>
+                    <th className="px-4 py-3.5">Price</th>
+                    <th className="px-4 py-3.5">Total Stock</th>
+                    <th className="px-4 py-3.5">Reserved</th>
+                    <th className="px-4 py-3.5 text-right">Actions</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-stone-800/80">
+                <tbody className="divide-y divide-[#E2DDD5]/70">
                   {data?.products.map((p) => {
                     const totalStock = p.variants.reduce((s, v) => s + v.stock, 0);
                     const totalReserved = p.variants.reduce((s, v) => s + v.reservedStock, 0);
                     const sizesSummary = Array.from(new Set(p.variants.map((v) => v.size))).join(', ');
                     return (
-                      <tr key={p._id} className="hover:bg-stone-800/30">
-                        <td className="font-mono-tech px-4 py-3 text-stone-400">{p.sku}</td>
-                        <td className="px-4 py-3">
-                          <div className="font-semibold text-white">{p.name}</div>
-                          <div className="font-mono-tech text-[10px] text-stone-400">
+                      <tr key={p._id} className="hover:bg-[#FAF8F5]/80">
+                        <td className="font-mono-tech px-4 py-3.5 text-[#66625B]">{p.sku}</td>
+                        <td className="px-4 py-3.5">
+                          <div className="font-semibold text-[#141413]">{p.name}</div>
+                          <div className="font-mono-tech text-[10px] text-[#66625B]">
                             Sizes: {sizesSummary}
                           </div>
                         </td>
-                        <td className="px-4 py-3 text-stone-300">{p.category}</td>
-                        <td className="font-mono-tech px-4 py-3">{formatINR(p.price)}</td>
-                        <td className="font-mono-tech px-4 py-3 text-emerald-400">{totalStock}</td>
-                        <td className="font-mono-tech px-4 py-3 text-amber-400">
+                        <td className="px-4 py-3.5 text-[#66625B]">{p.category}</td>
+                        <td className="font-mono-tech px-4 py-3.5 font-medium">
+                          {formatINR(p.price)}
+                        </td>
+                        <td className="font-mono-tech px-4 py-3.5 font-semibold text-[#2D6A4F]">
+                          {totalStock}
+                        </td>
+                        <td className="font-mono-tech px-4 py-3.5 font-semibold text-amber-700">
                           {totalReserved}
                         </td>
-                        <td className="px-4 py-3 text-right">
+                        <td className="px-4 py-3.5 text-right">
                           <div className="inline-flex items-center gap-2">
                             <button
                               type="button"
                               onClick={() => void handleRestockProduct(p, 5)}
-                              className="rounded-lg border border-stone-700 bg-stone-950 px-2.5 py-1 text-[11px] font-medium text-emerald-400 hover:border-emerald-500 cursor-pointer"
+                              className="rounded-lg border border-[#E2DDD5] bg-[#FAF8F5] px-2.5 py-1 text-[11px] font-semibold text-[#2D6A4F] hover:border-[#2D6A4F] cursor-pointer"
                             >
                               +5 Stock
                             </button>
                             <button
                               type="button"
                               onClick={() => void handleDeleteProduct(p)}
-                              className="rounded-lg border border-stone-700 bg-stone-950 p-1.5 text-stone-400 hover:text-red-400 cursor-pointer"
+                              className="rounded-lg border border-[#E2DDD5] bg-[#FAF8F5] p-1.5 text-[#66625B] hover:border-red-300 hover:text-red-600 cursor-pointer"
                               title="Delete Product"
                             >
                               <Trash2 className="h-3.5 w-3.5" />
@@ -727,18 +743,20 @@ export function AdminDashboardPage() {
         {tab === 'jobs' && (
           <div className="space-y-6">
             <div className="grid gap-4 md:grid-cols-2">
-              <div className="rounded-2xl border border-stone-800 bg-stone-900/80 p-5 space-y-3">
-                <h3 className="text-sm font-semibold text-white">Runtime Infrastructure</h3>
-                <div className="font-mono-tech space-y-1.5 text-xs text-stone-300">
+              <div className="rounded-2xl border border-[#E2DDD5] bg-white p-5 space-y-3">
+                <h3 className="text-sm font-semibold text-[#141413]">Runtime Infrastructure</h3>
+                <div className="font-mono-tech space-y-1.5 text-xs text-[#66625B]">
                   <div>
                     Queue Backend:{' '}
-                    <span className="text-[#E8845C]">
+                    <span className="font-semibold text-[#C85A32]">
                       {data?.systemStatus.queue.backend.toUpperCase()}
                     </span>
                   </div>
                   <div>
                     Redis Connected:{' '}
-                    <span>{data?.systemStatus.queue.redisConnected ? 'YES' : 'NO (Fallback active)'}</span>
+                    <span className="font-semibold text-[#141413]">
+                      {data?.systemStatus.queue.redisConnected ? 'YES' : 'NO (Fallback active)'}
+                    </span>
                   </div>
                   <div>
                     Catalog Cache Hits / Misses: {data?.systemStatus.cache.hits ?? 0} /{' '}
@@ -747,13 +765,13 @@ export function AdminDashboardPage() {
                 </div>
               </div>
 
-              <div className="rounded-2xl border border-stone-800 bg-stone-900/80 p-5 space-y-3">
-                <h3 className="text-sm font-semibold text-white">Trigger Background Sweeps</h3>
+              <div className="rounded-2xl border border-[#E2DDD5] bg-white p-5 space-y-3">
+                <h3 className="text-sm font-semibold text-[#141413]">Trigger Background Sweeps</h3>
                 <div className="flex flex-wrap gap-2">
                   <button
                     type="button"
                     onClick={() => void handleRunJob('RELEASE_EXPIRED_RESERVATION')}
-                    className="inline-flex items-center gap-1.5 rounded-xl bg-[#C85A32] px-3.5 py-2 text-xs font-semibold text-white cursor-pointer"
+                    className="inline-flex items-center gap-1.5 rounded-xl bg-[#141413] px-3.5 py-2 text-xs font-semibold text-white hover:bg-[#C85A32] cursor-pointer"
                   >
                     <Play className="h-3.5 w-3.5" />
                     Release Expired Reservations
@@ -761,32 +779,34 @@ export function AdminDashboardPage() {
                   <button
                     type="button"
                     onClick={() => void handleRunJob('ABANDONED_CART_CHECK')}
-                    className="inline-flex items-center gap-1.5 rounded-xl border border-stone-700 bg-stone-950 px-3.5 py-2 text-xs font-semibold text-stone-200 hover:bg-stone-800 cursor-pointer"
+                    className="inline-flex items-center gap-1.5 rounded-xl border border-[#E2DDD5] bg-[#FAF8F5] px-3.5 py-2 text-xs font-semibold text-[#141413] hover:border-[#141413] cursor-pointer"
                   >
-                    <Play className="h-3.5 w-3.5" />
+                    <Play className="h-3.5 w-3.5 text-[#C85A32]" />
                     Detect Abandoned Carts
                   </button>
                 </div>
               </div>
             </div>
 
-            <div className="rounded-2xl border border-stone-800 bg-stone-900/80 p-5">
-              <h3 className="text-sm font-semibold text-white mb-3">Recent Background Job Logs</h3>
+            <div className="rounded-2xl border border-[#E2DDD5] bg-white p-5">
+              <h3 className="text-sm font-semibold text-[#141413] mb-3">
+                Recent Background Job Logs
+              </h3>
               <div className="space-y-2 max-h-80 overflow-y-auto">
                 {data?.recentJobLogs.length === 0 ? (
-                  <p className="text-xs text-stone-500">No background jobs logged yet.</p>
+                  <p className="text-xs text-[#66625B]">No background jobs logged yet.</p>
                 ) : (
                   data?.recentJobLogs.map((log) => (
                     <div
                       key={log._id}
-                      className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-stone-800 bg-stone-950/70 px-3.5 py-2.5 font-mono-tech text-[11px]"
+                      className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#E2DDD5] bg-[#FAF8F5] px-3.5 py-2.5 font-mono-tech text-[11px]"
                     >
                       <div>
-                        <span className="text-[#E8845C] font-semibold">{log.jobType}</span>
-                        <span className="ml-2 text-stone-400">({log.queueBackend})</span>
-                        <span className="ml-2 text-stone-300">Ref: {log.referenceId}</span>
+                        <span className="text-[#C85A32] font-semibold">{log.jobType}</span>
+                        <span className="ml-2 text-[#66625B]">({log.queueBackend})</span>
+                        <span className="ml-2 text-[#141413]">Ref: {log.referenceId}</span>
                       </div>
-                      <span className="text-stone-500">
+                      <span className="text-[#66625B]">
                         {new Date(log.createdAt).toLocaleString()}
                       </span>
                     </div>
@@ -798,53 +818,55 @@ export function AdminDashboardPage() {
         )}
       </div>
 
-      {/* Inspect Order Modal */}
+      {/* Inspect Order Modal (Light Theme) */}
       {inspectOrder && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4">
-          <div className="w-full max-w-2xl rounded-2xl border border-stone-700 bg-stone-900 p-6 text-stone-100 max-h-[90vh] overflow-y-auto space-y-5">
-            <div className="flex items-start justify-between">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#141413]/45 backdrop-blur-xs p-4">
+          <div className="w-full max-w-2xl rounded-2xl border border-[#E2DDD5] bg-white p-6 text-[#141413] max-h-[90vh] overflow-y-auto space-y-5 shadow-2xl">
+            <div className="flex items-start justify-between border-b border-[#E2DDD5] pb-4">
               <div>
-                <span className="font-mono-tech text-[10px] uppercase tracking-widest text-[#E8845C]">
+                <span className="font-mono-tech text-[10px] uppercase tracking-widest text-[#C85A32]">
                   ORDER INSPECTOR
                 </span>
-                <h2 className="font-serif-display text-3xl text-white">
+                <h2 className="font-serif-display text-3xl text-[#141413]">
                   {inspectOrder.orderNumber}
                 </h2>
               </div>
               <button
                 type="button"
                 onClick={() => setInspectOrder(null)}
-                className="text-stone-400 hover:text-white cursor-pointer"
+                className="rounded-full p-1.5 text-[#66625B] hover:bg-[#EFECE6] hover:text-[#141413] cursor-pointer"
               >
                 <X className="h-5 w-5" />
               </button>
             </div>
 
             <div className="grid gap-4 sm:grid-cols-2 text-xs">
-              <div className="rounded-xl border border-stone-800 bg-stone-950 p-4 space-y-1">
-                <p className="font-semibold text-stone-400 uppercase text-[10px]">Customer</p>
-                <p className="font-semibold text-white">{getCustomerDisplay(inspectOrder).name}</p>
-                <p className="font-mono-tech text-stone-400">
+              <div className="rounded-xl border border-[#E2DDD5] bg-[#FAF8F5] p-4 space-y-1">
+                <p className="font-semibold text-[#66625B] uppercase text-[10px]">Customer</p>
+                <p className="font-semibold text-[#141413]">
+                  {getCustomerDisplay(inspectOrder).name}
+                </p>
+                <p className="font-mono-tech text-[#66625B]">
                   {getCustomerDisplay(inspectOrder).email}
                 </p>
-                <p className="text-stone-300 mt-2">{inspectOrder.shippingAddress.line1}</p>
-                <p className="text-stone-400">
+                <p className="text-[#141413] mt-2">{inspectOrder.shippingAddress.line1}</p>
+                <p className="text-[#66625B]">
                   {inspectOrder.shippingAddress.city}, {inspectOrder.shippingAddress.state}{' '}
                   {inspectOrder.shippingAddress.postalCode}
                 </p>
               </div>
-              <div className="rounded-xl border border-stone-800 bg-stone-950 p-4 space-y-1">
-                <p className="font-semibold text-stone-400 uppercase text-[10px]">
+              <div className="rounded-xl border border-[#E2DDD5] bg-[#FAF8F5] p-4 space-y-1">
+                <p className="font-semibold text-[#66625B] uppercase text-[10px]">
                   Payment &amp; Pricing
                 </p>
-                <p className="font-mono-tech text-lg font-bold text-white">
+                <p className="font-mono-tech text-lg font-bold text-[#141413]">
                   {formatINR(inspectOrder.pricing.total)}
                 </p>
-                <p className="font-mono-tech text-stone-400">
+                <p className="font-mono-tech text-[#66625B]">
                   {inspectOrder.paymentInfo.method || 'CARD'} · {inspectOrder.paymentInfo.status}
                 </p>
                 {inspectOrder.paymentInfo.transactionId && (
-                  <p className="font-mono-tech text-[10px] text-stone-500">
+                  <p className="font-mono-tech text-[10px] text-[#66625B]">
                     Txn: {inspectOrder.paymentInfo.transactionId}
                   </p>
                 )}
@@ -854,29 +876,32 @@ export function AdminDashboardPage() {
               </div>
             </div>
 
-            <div className="rounded-xl border border-stone-800 bg-stone-950 p-4 space-y-2 text-xs">
-              <p className="font-semibold text-stone-400 uppercase text-[10px]">Ordered Items</p>
+            <div className="rounded-xl border border-[#E2DDD5] bg-[#FAF8F5] p-4 space-y-2 text-xs">
+              <p className="font-semibold text-[#66625B] uppercase text-[10px]">Ordered Items</p>
               {inspectOrder.items.map((item, idx) => (
-                <div key={idx} className="flex justify-between border-b border-stone-800 pb-2 last:border-0">
+                <div
+                  key={idx}
+                  className="flex justify-between border-b border-[#E2DDD5] pb-2 last:border-0"
+                >
                   <span>
                     {item.productName} ({item.size} / {item.color}) × {item.quantity}
                   </span>
-                  <span className="font-mono-tech">
+                  <span className="font-mono-tech font-semibold">
                     {formatINR(item.lineSubtotal - item.lineDiscount)}
                   </span>
                 </div>
               ))}
             </div>
 
-            <div className="rounded-xl border border-stone-800 bg-stone-950 p-4 space-y-2 text-xs">
-              <p className="font-semibold text-stone-400 uppercase text-[10px]">State History</p>
+            <div className="rounded-xl border border-[#E2DDD5] bg-[#FAF8F5] p-4 space-y-2 text-xs">
+              <p className="font-semibold text-[#66625B] uppercase text-[10px]">State History</p>
               {inspectOrder.stateHistory.map((h, i) => (
                 <div key={i} className="flex justify-between font-mono-tech text-[11px]">
                   <span>
-                    {h.from ?? 'INIT'} → <span className="text-[#E8845C]">{h.to}</span>{' '}
-                    <span className="text-stone-400">({h.reason})</span>
+                    {h.from ?? 'INIT'} → <span className="text-[#C85A32] font-semibold">{h.to}</span>{' '}
+                    <span className="text-[#66625B]">({h.reason})</span>
                   </span>
-                  <span className="text-stone-500">{new Date(h.at).toLocaleTimeString()}</span>
+                  <span className="text-[#66625B]">{new Date(h.at).toLocaleTimeString()}</span>
                 </div>
               ))}
             </div>
@@ -884,16 +909,16 @@ export function AdminDashboardPage() {
         </div>
       )}
 
-      {/* New Product Modal with Multi-Size Picker */}
+      {/* New Product Modal (Light Theme) */}
       {showNewProduct && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4">
-          <div className="w-full max-w-lg rounded-2xl border border-stone-700 bg-stone-900 p-6 text-stone-100">
-            <div className="flex items-center justify-between">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#141413]/45 backdrop-blur-xs p-4">
+          <div className="w-full max-w-lg rounded-2xl border border-[#E2DDD5] bg-white p-6 text-[#141413] shadow-2xl">
+            <div className="flex items-center justify-between border-b border-[#E2DDD5] pb-3">
               <h2 className="font-serif-display text-2xl">Add Catalog Product (Multi-Size)</h2>
               <button
                 type="button"
                 onClick={() => setShowNewProduct(false)}
-                className="text-stone-400 hover:text-white cursor-pointer"
+                className="rounded-full p-1 text-[#66625B] hover:bg-[#EFECE6] hover:text-[#141413] cursor-pointer"
               >
                 <X className="h-5 w-5" />
               </button>
@@ -904,14 +929,14 @@ export function AdminDashboardPage() {
                 placeholder="Product Name (e.g. Oversized Graphic Tee)"
                 value={newProd.name}
                 onChange={(e) => setNewProd({ ...newProd, name: e.target.value })}
-                className="w-full rounded-lg border border-stone-700 bg-stone-950 px-3 py-2"
+                className="w-full rounded-xl border border-[#E2DDD5] bg-[#FAF8F5] px-3 py-2.5"
               />
               <textarea
                 required
                 placeholder="Description"
                 value={newProd.description}
                 onChange={(e) => setNewProd({ ...newProd, description: e.target.value })}
-                className="w-full rounded-lg border border-stone-700 bg-stone-950 px-3 py-2"
+                className="w-full rounded-xl border border-[#E2DDD5] bg-[#FAF8F5] px-3 py-2.5"
               />
               <div className="grid grid-cols-3 gap-2">
                 <input
@@ -919,7 +944,7 @@ export function AdminDashboardPage() {
                   placeholder="Category"
                   value={newProd.category}
                   onChange={(e) => setNewProd({ ...newProd, category: e.target.value })}
-                  className="rounded-lg border border-stone-700 bg-stone-950 px-3 py-2"
+                  className="rounded-xl border border-[#E2DDD5] bg-[#FAF8F5] px-3 py-2"
                 />
                 <input
                   required
@@ -927,19 +952,19 @@ export function AdminDashboardPage() {
                   placeholder="Price (₹)"
                   value={newProd.price}
                   onChange={(e) => setNewProd({ ...newProd, price: Number(e.target.value) })}
-                  className="rounded-lg border border-stone-700 bg-stone-950 px-3 py-2"
+                  className="rounded-xl border border-[#E2DDD5] bg-[#FAF8F5] px-3 py-2"
                 />
                 <input
                   required
                   placeholder="Base SKU"
                   value={newProd.sku}
                   onChange={(e) => setNewProd({ ...newProd, sku: e.target.value })}
-                  className="rounded-lg border border-stone-700 bg-stone-950 px-3 py-2"
+                  className="rounded-xl border border-[#E2DDD5] bg-[#FAF8F5] px-3 py-2"
                 />
               </div>
 
               <div>
-                <p className="mb-1.5 font-semibold text-stone-300">Select Sizes (T-Shirt / Apparel):</p>
+                <p className="mb-1.5 font-semibold text-[#141413]">Select Sizes (T-Shirt / Apparel):</p>
                 <div className="flex flex-wrap gap-2">
                   {['S', 'M', 'L', 'XL', 'XXL'].map((sz) => {
                     const checked = newProd.sizes.includes(sz);
@@ -950,8 +975,8 @@ export function AdminDashboardPage() {
                         onClick={() => toggleSize(sz)}
                         className={`inline-flex items-center gap-1 rounded-lg border px-3 py-1.5 font-mono-tech font-semibold cursor-pointer ${
                           checked
-                            ? 'border-[#C85A32] bg-[#C85A32] text-white'
-                            : 'border-stone-700 bg-stone-950 text-stone-300'
+                            ? 'border-[#141413] bg-[#141413] text-white'
+                            : 'border-[#E2DDD5] bg-[#FAF8F5] text-[#141413]'
                         }`}
                       >
                         {checked && <Check className="h-3 w-3" />}
@@ -968,7 +993,7 @@ export function AdminDashboardPage() {
                   placeholder="Color (e.g. Black)"
                   value={newProd.color}
                   onChange={(e) => setNewProd({ ...newProd, color: e.target.value })}
-                  className="rounded-lg border border-stone-700 bg-stone-950 px-3 py-2"
+                  className="rounded-xl border border-[#E2DDD5] bg-[#FAF8F5] px-3 py-2"
                 />
                 <input
                   required
@@ -978,12 +1003,12 @@ export function AdminDashboardPage() {
                   onChange={(e) =>
                     setNewProd({ ...newProd, stockPerSize: Number(e.target.value) })
                   }
-                  className="rounded-lg border border-stone-700 bg-stone-950 px-3 py-2"
+                  className="rounded-xl border border-[#E2DDD5] bg-[#FAF8F5] px-3 py-2"
                 />
               </div>
               <button
                 type="submit"
-                className="w-full rounded-xl bg-[#C85A32] py-2.5 font-semibold text-white cursor-pointer"
+                className="w-full rounded-xl bg-[#141413] py-3 font-semibold text-white hover:bg-[#C85A32] transition-colors cursor-pointer"
               >
                 Create Product with {newProd.sizes.length || 1} Size Variants
               </button>
